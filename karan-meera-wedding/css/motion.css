@@ -1,0 +1,88 @@
+/* ==========================================================================
+   MOTION — scroll-driven layer. Everything here is gated behind .motion-ok
+   (added by JS only when prefers-reduced-motion is not set).
+   ========================================================================== */
+
+/* ---------- Word-split headings ---------- */
+.split .w { display: inline-block; overflow: hidden; vertical-align: top; padding: 0 0.04em 0.14em; margin: 0 -0.04em -0.14em; }
+.split .w__i { display: inline-block; }
+.motion-ok .split.reveal { opacity: 1; transform: none; }
+.motion-ok .split .w__i { transform: translateY(112%) rotate(6deg); transform-origin: 0 100%; transition: transform 1.2s var(--ease); transition-delay: calc(var(--wi, 0) * 55ms + var(--d, 0s)); }
+.motion-ok .split.is-in .w__i { transform: none; }
+
+/* ---------- Directional reveals ---------- */
+.motion-ok .venue.reveal:nth-child(odd) { transform: translateX(-50px) rotate(-1deg); }
+.motion-ok .venue.reveal:nth-child(even) { transform: translateX(50px) rotate(1deg); }
+.motion-ok .venue.reveal.is-in { transform: none; }
+.motion-ok .g-item.reveal { transform: translateY(60px) scale(0.96); }
+.motion-ok .g-item.reveal.is-in { transform: none; }
+
+/* ---------- Hero: pinned flight into the arch (desktop) ---------- */
+html.hero-pinned .hero { height: 215vh; }
+html.hero-pinned .hero__sticky { position: sticky; top: 0; height: 100vh; min-height: 0; }
+.hero-pinned .hero__text { opacity: calc(1 - var(--hp, 0) * 2.6); transform: translateY(calc(var(--hp, 0) * -110px)); }
+.hero-pinned .hero__name--g > span { translate: calc(var(--hp, 0) * -14vw) 0; }
+.hero-pinned .hero__name--b > span { translate: calc(var(--hp, 0) * 10vw) 0; }
+.hero-pinned .hero__arch { will-change: transform; }
+.hero-pinned .hero__mono, .hero-pinned .hero__shubh { opacity: calc(1 - var(--hp, 0) * 3.2); }
+.hero-pinned .hero__pond { opacity: calc(1 - var(--hp, 0) * 3); translate: 0 calc(var(--hp, 0) * 260px); }
+.hero-pinned .hero__cow { opacity: calc(1 - var(--hp, 0) * 4); translate: calc(var(--hp, 0) * -320px) 0; }
+.hero-pinned .hero__scroll { opacity: calc(1 - var(--hp, 0) * 6); }
+.hero-pinned .hero__veil {
+  position: absolute; inset: 0; z-index: 5; display: grid; place-content: center; justify-items: center; gap: 22px; text-align: center; pointer-events: none;
+  color: var(--ivory); opacity: clamp(0, (var(--hp, 0) - 0.6) * 4, 1); transform: translateY(calc((1 - var(--hp, 0)) * 60px));
+}
+.hero__veil-deva { font-size: clamp(1.6rem, 2.6vw, 2.4rem); letter-spacing: 0.3em; color: var(--gold-pale); }
+.hero__veil-line { font-family: var(--f-display); font-weight: 300; font-size: clamp(2.8rem, 5.4vw, 5.6rem); line-height: 1; max-width: 14ch; }
+.hero__veil-line em { color: var(--gold-pale); }
+
+/* ---------- Story: horizontal filmstrip (desktop) ---------- */
+.chapters.is-horizontal { margin-top: clamp(60px, 8vw, 120px); }
+.is-horizontal .chapters__sticky { position: sticky; top: 0; height: 100vh; width: 100vw; margin-left: calc(50% - 50vw); padding: 0; overflow: hidden; display: flex; align-items: center; }
+.is-horizontal .chapters__track { display: flex; align-items: center; gap: 8vw; width: max-content; padding: 0 10vw 0 var(--gutter); will-change: transform; }
+.is-horizontal .chapters__intro { flex: none; width: 28vw; display: grid; gap: 22px; text-align: left; }
+.is-horizontal .chapters__intro-big { display: flex; align-items: center; gap: 18px; font-family: var(--f-display); font-style: italic; font-weight: 300; font-size: clamp(3rem, 5vw, 5.2rem); line-height: 1; color: var(--wine); }
+.chapters__intro-big .icon { width: 42px; height: 42px; color: var(--gold); animation: nudge 2.2s var(--ease-io) infinite; }
+@keyframes nudge { 50% { transform: translateX(10px); } }
+.is-horizontal .chapter { flex: none; grid-template-columns: auto 24vw; column-gap: 3.5vw; align-items: end; padding: 0; }
+.is-horizontal .chapter--alt { align-items: start; }
+.is-horizontal .chapter__media, .is-horizontal .chapter--alt .chapter__media { order: 0; width: calc(min(60vh, 600px) * var(--ar)); justify-self: auto; }
+.is-horizontal .chapter--alt .chapter__text { order: 0; justify-self: auto; }
+.is-horizontal .chapter__dot { display: none; }
+.is-horizontal .chapter__num { font-size: clamp(6rem, 11vw, 10.5rem); line-height: 0.8; color: transparent; -webkit-text-stroke: 1px var(--gold); }
+.is-horizontal .chapters__end { display: grid; place-items: center; flex: none; width: 16vw; color: var(--gold); }
+.is-horizontal .chapters__end svg { width: 90px; }
+.is-horizontal .chapters__line { top: auto; bottom: 8vh; left: var(--gutter); right: var(--gutter); width: auto; height: 1px; }
+.is-horizontal .chapters__line span { height: 100%; width: calc(var(--hp, 0) * 100%); }
+.is-horizontal .chapters__nums { position: absolute; left: var(--gutter); right: var(--gutter); bottom: calc(8vh + 12px); display: flex; justify-content: space-between; font-family: var(--f-display); font-style: italic; font-size: 1.15rem; color: var(--gold); }
+
+/* ---------- Sections that open from inset cards to full bleed ---------- */
+.motion-ok [data-expand] {
+  clip-path: inset(0 calc((1 - var(--p, 1)) * 5vw) 0 round calc((1 - var(--p, 1)) * 64px) calc((1 - var(--p, 1)) * 64px) 0 0);
+}
+
+/* ---------- Wedding: tracking tightens, watermark draws ---------- */
+.event--wedding .event__title b { font-weight: 300; }
+.motion-ok .event--wedding .event__title b { display: inline-block; letter-spacing: calc((1 - var(--p, 1)) * 0.3em - 0.02em); opacity: calc(0.25 + var(--p, 1)); }
+.motion-ok .event__watermark { opacity: 0.1; }
+.motion-ok .event__watermark svg { clip-path: inset(-10% calc((1 - var(--p, 1)) * 110%) -10% -10%); }
+.motion-ok .event__cinema .ph, .motion-ok .event__cinema img { transform: scale(calc(1.2 - var(--p, 1) * 0.2)) !important; transition: none; }
+
+/* ---------- Invitation doors ease ajar as you approach ---------- */
+.motion-ok [data-state='closed'] .invite__door--l { transform: translateX(calc(var(--p, 0) * -7%)); transition: none; }
+.motion-ok [data-state='closed'] .invite__door--r { transform: translateX(calc(var(--p, 0) * 7%)); transition: none; }
+
+/* ---------- Journey line grows ---------- */
+@media (min-width: 900px) {
+  .motion-ok .journey::after { width: calc((var(--done) - 0.5) / var(--total) * 100% * var(--p, 1)); }
+}
+
+/* ---------- Marquee is driven by JS when available ---------- */
+.marquee-js .marquee__track { animation: none; will-change: transform; }
+
+.spin-wrap { width: max-content; margin: 0 auto 20px; }
+.spin-wrap .art-rosette { margin: 0; }
+@media (min-width: 1000px) { .event__side--l .spin-wrap { margin: 0 0 20px auto; } }
+
+/* Keep off-screen entrance states from widening the page. */
+.venues__grid { overflow-x: clip; overflow-y: visible; padding-block: 4px; }
