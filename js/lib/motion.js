@@ -38,6 +38,7 @@
       if (reduce) { if (KM.Music) { KM.Music.mountButton(); KM.Music.autostart(); } return; }
       this.intro();
       this.cursor();
+      this.touchFx();
       this.tilt();
       this.skew();
       this.stack();
@@ -155,7 +156,7 @@
         '<div class="intro__inner">' +
         '<div class="intro__mono" aria-hidden="true">' + KM.Logo.monogram({ decorative: true, className: 'is-animated' }) + '</div>' +
         '<p class="intro__deva deva" lang="hi">॥ जय श्री कृष्ण ॥</p>' +
-        '<p class="intro__names">' + KM.esc(W.couple.groom.name) + ' <em>&amp;</em> ' + KM.esc(W.couple.bride.name) + '</p>' +
+        '<p class="intro__names">' + KM.esc(W.couple.bride.name) + ' <em>&amp;</em> ' + KM.esc(W.couple.groom.name) + '</p>' +
         '<p class="intro__date">' + KM.esc(W.hero.dateLabel || '') + '</p>' +
         '<div class="intro__actions"><button type="button" class="intro__btn intro__btn--main" data-enter>Tap to enter</button></div>' +
         '</div>';
@@ -179,6 +180,37 @@
 
     /* Sparkle cursor: a glowing star follows the pointer, leaving a trail of
        gold & rose sparks; a tap sets off a little firework. */
+    touchFx: function () {
+      if (!window.matchMedia('(hover: none) and (pointer: coarse)').matches) return;
+      var cv = document.createElement('canvas');
+      cv.className = 'fx-canvas'; cv.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(cv);
+      var cx = cv.getContext('2d'), dpr = Math.min(window.devicePixelRatio || 1, 2), ps = [], run = false;
+      function size() { cv.width = innerWidth * dpr; cv.height = innerHeight * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+      size(); window.addEventListener('resize', size);
+      var cols = ['#e7c987', '#d9a441', '#f2e2b8', '#c26a7a', '#ffffff'];
+      function spawn(x, y, n, sp) {
+        for (var i = 0; i < n; i++) {
+          var a = Math.random() * 6.283, v = (Math.random() * 0.6 + 0.4) * sp;
+          ps.push({ x: x, y: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 0.4, l: 1, r: Math.random() * 2 + 1, c: cols[(Math.random() * cols.length) | 0] });
+        }
+        if (!run) { run = true; requestAnimationFrame(loop); }
+      }
+      function loop() {
+        cx.clearRect(0, 0, innerWidth, innerHeight);
+        ps = ps.filter(function (p) { return p.l > 0; });
+        ps.forEach(function (p) {
+          p.x += p.vx; p.y += p.vy; p.vy += 0.05; p.l -= 0.022;
+          cx.globalAlpha = Math.max(p.l, 0); cx.fillStyle = p.c;
+          cx.beginPath(); cx.arc(p.x, p.y, p.r * p.l + 0.4, 0, 6.283); cx.fill();
+        });
+        if (ps.length) requestAnimationFrame(loop); else run = false;
+      }
+      var lt = 0;
+      window.addEventListener('touchmove', function (ev) { var t = ev.touches[0], n = Date.now(); if (n - lt > 40) { lt = n; spawn(t.clientX, t.clientY, 2, 1.1); } }, { passive: true });
+      window.addEventListener('touchstart', function (ev) { var t = ev.touches[0]; spawn(t.clientX, t.clientY, 26, 3.4); if (navigator.vibrate) navigator.vibrate(6); }, { passive: true });
+    },
+
     cursor: function () {
       if (!window.matchMedia('(pointer: fine)').matches) return;
       var cv = document.createElement('canvas');

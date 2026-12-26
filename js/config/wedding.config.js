@@ -17,11 +17,11 @@
 window.WEDDING = {
   /* ---------------------------------------------------------------- Site */
   site: {
-    title: 'Karan & Meera — A Wedding',
+    title: 'Meera & Karan — A Wedding',
     description:
-      'With Shreenathji’s divine krupa, two families come together to celebrate Karan & Meera. Celebrations, invitation, gallery and venues.',
+      'With Shreenathji’s divine krupa, two families come together to celebrate Meera & Karan. Celebrations, invitation, gallery and venues.',
     url: '', // e.g. 'https://karan-meera.vercel.app' — used for sharing
-    hashtag: '', // e.g. '#KaranWedsMeera' — leave empty to hide
+    hashtag: '', // e.g. '#MeeraWedsKaran' — leave empty to hide
   },
 
   couple: {
@@ -31,7 +31,6 @@ window.WEDDING = {
       place: 'Dubai',
       about: 'Karan builds his days around numbers and sound judgement — a Chartered Accountant working in Dubai. Wherever work takes him, home is his mom and dad, and the values they gave him.',
       photo: { src: '', file: 'assets/images/story/karan-family.jpg', alt: 'Karan with his mom and dad', ratio: '4/3' },
-      photoCaption: 'Karan, with Mom & Dad',
     },
     bride: {
       name: 'Meera',
@@ -39,37 +38,31 @@ window.WEDDING = {
       place: '', // add her city if you'd like it shown
       about: 'Meera brings patience and quiet strength to her work as a Physiotherapist, helping people get back on their feet. Her heart is with her family — her mom, her dad and her siblings, little brother Dhyey among them.',
       photo: { src: '', file: 'assets/images/story/meera-family.jpg', alt: 'Meera with her mom, dad and siblings', ratio: '4/3' },
-      photoCaption: 'Meera, with Mom, Dad & her siblings',
     },
   },
 
-  /* ----------------------------------------------------------- Childhood
-     Little Karan & little Meera. Add up to 3 photos each: put the file in
-     assets/images/childhood/ and set `src` to the same path. `caption` is
-     optional (e.g. 'Age 4, Diwali').
+
+  /* ----------------------------------------------------------- Dhyey
+     The little brother. Photos: put files in assets/images/dhyey/ (dhyey-01.jpg …).
+     Edit the words freely — this is a first, playful draft.
      ------------------------------------------------------------------- */
-  childhood: {
+  dhyey: {
     visible: true,
-    eyebrow: 'Before it all began',
-    title: ['Once upon', 'a little while ago.'],
-    intro: 'Long before the introductions and the blessings, there were two little ones growing up in two different homes — never guessing their stories would one day become one.',
-    groom: {
-      label: 'Little Karan',
-      photos: [
-        { src: '', file: 'assets/images/childhood/karan-01.jpg', alt: 'Karan as a child', caption: '' },
-        { src: '', file: 'assets/images/childhood/karan-02.jpg', alt: 'Karan as a child', caption: '' },
-        { src: '', file: 'assets/images/childhood/karan-03.jpg', alt: 'Karan as a child', caption: '' },
-      ],
-    },
-    bride: {
-      label: 'Little Meera',
-      photos: [
-        { src: '', file: 'assets/images/childhood/meera-01.jpg', alt: 'Meera as a child', caption: '' },
-        { src: '', file: 'assets/images/childhood/meera-02.jpg', alt: 'Meera as a child', caption: '' },
-        { src: '', file: 'assets/images/childhood/meera-03.jpg', alt: 'Meera as a child', caption: '' },
-      ],
-    },
-    closing: 'And then, one day, the families said hello.',
+    eyebrow: 'The little one',
+    title: ['Meet', 'Dhyey.'],
+    lead: 'Every family has a main character. Ours is the youngest — and he knows it.',
+    chips: ['Little brother of Megha, Meera, Bhakti & Kavya', 'Favourite grandchild of Manjulaben'],
+    paragraphs: [
+      'Dhyey is the baby of the family — four older sisters, four sets of opinions, and exactly zero chances of ever winning an argument. Somehow, he has made peace with it. Mostly.',
+      'He is also, by unanimous (and slightly biased) decision, Manjulaben’s favourite grandchild. Ask the rest of us — we have stopped fighting it. The best seat, the biggest laddoo and the last word on any matter somehow always end up his.',
+      'And now the little brother is ready for his big day: the Janoi Sanskar, celebrated together with Meera’s Mandvo & Pithi. Come bless him — and maybe bring snacks, he will ask.',
+    ],
+    photos: [
+      { src: '', file: 'assets/images/dhyey/dhyey-01.jpg', alt: 'Dhyey', caption: '' },
+      { src: '', file: 'assets/images/dhyey/dhyey-02.jpg', alt: 'Dhyey', caption: '' },
+      { src: '', file: 'assets/images/dhyey/dhyey-03.jpg', alt: 'Dhyey', caption: '' },
+    ],
+    cta: { label: 'His Janoi Sanskar', href: '#ev-janoi-mandvo-pithi' },
   },
 
   /* ------------------------------------------------------------ Blessing */
@@ -87,7 +80,7 @@ window.WEDDING = {
   hero: {
     eyebrow: 'Together with their families',
     invite: 'invite you to celebrate their wedding',
-    dateLabel: '29 January 2026',
+    dateLabel: '29 January 2027',
     weddingDateConfirmed: true,
     cta: 'Explore the celebrations',
   },
@@ -109,7 +102,7 @@ window.WEDDING = {
       {
         title: 'One introduction',
         text:
-          'Then came an introduction, the way so many beautiful stories in our families begin. A first conversation, then another — and somewhere between the two, a feeling that this was easy, that this was right.',
+          'Then Rasikmama — the family’s matchmaker and the kindest of middlemen — made the introduction. A first conversation, then another — and somewhere between the two, a feeling that this was easy, that this was right.',
         image: { src: '', file: 'assets/images/story/chapter-2.jpg', alt: 'Story photograph', ratio: '4/5' },
       },
       {
@@ -140,7 +133,7 @@ window.WEDDING = {
       theme: 'meethi',
       name: 'Meethi Jibh',
       kicker: 'A sweet first step',
-      date: '2025-05-06',   // 6 May 2025 // e.g. '2026-03-14' — leave empty to show "Date to be added"
+      date: '2026-05-06',   // 6 May 2026
       dateLabel: '',
       venue: '',
       description:
@@ -158,7 +151,7 @@ window.WEDDING = {
       theme: 'engagement',
       name: 'Engagement',
       kicker: 'A promise, made official',
-      date: '2025-05-08',   // 8 May 2025
+      date: '2026-05-08',   // 8 May 2026
       dateLabel: '',
       venue: '',
       description:
@@ -192,14 +185,14 @@ window.WEDDING = {
           note: 'The mandvo is set up and the haldi comes out \u2014 a bright, joyful afternoon of turmeric, songs and a lot of laughter.',
         },
       ],
-      date: '2026-01-28',
+      date: '2027-01-28',
       time: '15:00',
       timeLabel: '3:00 PM onwards',
       confirmed: true,
       venueId: 'nilkhnat',
       description:
         'One afternoon, two family milestones: the Janoi Sanskar of Dhyey, Meera’s little brother, followed by Meera’s Mandvo and Pithi. Come ready for blessings, laughter and a little turmeric.',
-      asPrinted: 'Janoi Sanskar of Dhyey / Mandvo and pithi of Meera — 28 January, 2026 at Nilkhnat Party Plot, 150ft Ring Road, 3:00 pm onwards',
+      asPrinted: 'Janoi Sanskar of Dhyey / Mandvo and pithi of Meera — 28 January, 2027 at Nilkhnat Party Plot, 150ft Ring Road, 3:00 pm onwards',
     },
     {
       id: 'chundri-vidhi',
@@ -207,8 +200,8 @@ window.WEDDING = {
       theme: 'chundri',
       name: 'Chundri Vidhi',
       kicker: 'Together with our families',
-      parts: [{ title: 'Chundri Vidhi', of: 'Karan & Meera' }],
-      date: '2026-01-29',
+      parts: [{ title: 'Chundri Vidhi', of: 'Meera & Karan' }],
+      date: '2027-01-29',
       time: '10:00',
       timeLabel: '10:00 AM onwards',
       confirmed: true,
@@ -217,7 +210,7 @@ window.WEDDING = {
         'A graceful morning ritual in which Meera is draped in the chundri — a quiet, beautiful moment of blessing before the wedding.',
       // The invitation printed this venue as "Parvan Party Plot, Parvan Party Plot";
       // the address (150ft Ring Road) is the same venue as the wedding.
-      asPrinted: 'chundri vidhi of Karan & Meera — 29 January, 2026 at Parvan Party Plot, Parvan Party Plot, 10:00 am onwards',
+      asPrinted: 'chundri vidhi of Meera & Karan — 29 January, 2027 at Parvan Party Plot, Parvan Party Plot, 10:00 am onwards',
     },
     {
       id: 'wedding',
@@ -225,15 +218,15 @@ window.WEDDING = {
       theme: 'wedding',
       name: 'Wedding',
       kicker: 'With Shreenathji’s divine krupa',
-      parts: [{ title: 'Wedding', of: 'Karan & Meera' }],
-      date: '2026-01-29',
+      parts: [{ title: 'Wedding', of: 'Meera & Karan' }],
+      date: '2027-01-29',
       time: '17:00',
       timeLabel: '5:00 PM onwards',
       confirmed: true,
       venueId: 'parvan',
       description:
-        'With Shreenathji’s divine krupa, we celebrate a beautiful union of love and families. Join us as Karan and Meera take their pheras and begin forever.',
-      asPrinted: 'Wedding of Karan & Meera — 29 January, 2026 at Parvan Party Plot, 150ft Ring Road, 5:00 pm onwards',
+        'With Shreenathji’s divine krupa, we celebrate a beautiful union of love and families. Join us as Meera and Karan take their pheras and begin forever.',
+      asPrinted: 'Wedding of Meera & Karan — 29 January, 2027 at Parvan Party Plot, 150ft Ring Road, 5:00 pm onwards',
     },
   ],
 
@@ -274,7 +267,7 @@ window.WEDDING = {
     intro: 'A growing collection of the days that brought us here. Photographs will be added after each celebration.',
     categories: [
       { id: 'all', label: 'All' },
-      { id: 'couple', label: 'Karan & Meera' },
+      { id: 'couple', label: 'Meera & Karan' },
       { id: 'meethi-jibh', label: 'Meethi Jibh' },
       { id: 'engagement', label: 'Engagement' },
       { id: 'family', label: 'Family' },
@@ -282,14 +275,14 @@ window.WEDDING = {
       { id: 'bts', label: 'Behind the scenes' },
     ],
     items: [
-      { category: 'couple', size: 'feature', src: '', file: 'assets/images/gallery/couple/couple-01.jpg', alt: 'Karan and Meera', caption: 'Karan & Meera' },
-      { category: 'couple', size: 'tall', src: '', file: 'assets/images/gallery/couple/couple-02.jpg', alt: 'Karan and Meera', caption: '' },
+      { category: 'couple', size: 'feature', src: '', file: 'assets/images/gallery/couple/couple-01.jpg', alt: 'Meera and Karan', caption: 'Meera & Karan' },
+      { category: 'couple', size: 'tall', src: '', file: 'assets/images/gallery/couple/couple-02.jpg', alt: 'Meera and Karan', caption: '' },
       { category: 'meethi-jibh', size: 'square', src: '', file: 'assets/images/gallery/meethi-jibh/meethi-jibh-01.jpg', alt: 'Meethi Jibh', caption: 'Meethi Jibh' },
       { category: 'engagement', size: 'tall', src: '', file: 'assets/images/gallery/engagement/engagement-01.jpg', alt: 'Engagement', caption: 'Engagement' },
       { category: 'family', size: 'wide', src: '', file: 'assets/images/gallery/family/family-01.jpg', alt: 'Family', caption: 'The families' },
       { category: 'bts', size: 'square', src: '', file: 'assets/images/gallery/behind-the-scenes/bts-01.jpg', alt: 'Behind the scenes', caption: '' },
       { category: 'engagement', size: 'square', src: '', file: 'assets/images/gallery/engagement/engagement-02.jpg', alt: 'Engagement', caption: '' },
-      { category: 'couple', size: 'cinema', src: '', file: 'assets/images/gallery/couple/couple-wide-01.jpg', alt: 'Karan and Meera', caption: '' },
+      { category: 'couple', size: 'cinema', src: '', file: 'assets/images/gallery/couple/couple-wide-01.jpg', alt: 'Meera and Karan', caption: '' },
       { category: 'meethi-jibh', size: 'tall', src: '', file: 'assets/images/gallery/meethi-jibh/meethi-jibh-02.jpg', alt: 'Meethi Jibh', caption: '' },
       { category: 'family', size: 'square', src: '', file: 'assets/images/gallery/family/family-02.jpg', alt: 'Family', caption: '' },
       { category: 'engagement', size: 'wide', type: 'video', src: '', file: 'assets/video/engagement-film.mp4', poster: '', alt: 'Engagement film', caption: 'Engagement film' },
@@ -319,7 +312,7 @@ window.WEDDING = {
   contact: {
     whatsapp: '919712378086',
     whatsappLabel: '+91 97123 78086',
-    whatsappGreeting: 'Jai Shree Krishna! I have a question about the wedding of Karan & Meera.',
+    whatsappGreeting: 'Jai Shree Krishna! I have a question about the wedding of Meera & Karan.',
   },
 
   /* --------------------------------------------------------------- Music

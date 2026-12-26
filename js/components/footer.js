@@ -35,9 +35,9 @@
       mount.innerHTML =
         '<div class="footer__pattern" aria-hidden="true"></div>' +
         '<div class="wrap footer">' +
-        '<div class="footer__mark reveal">' + KM.Logo.monogram({ title: 'Karan & Meera' }) + '</div>' +
+        '<div class="footer__mark reveal">' + KM.Logo.monogram({ title: 'Meera & Karan' }) + '</div>' +
         '<p class="footer__greet deva reveal" lang="hi">' + e(W.blessing.greetingDevanagari) + '</p>' +
-        '<p class="footer__names reveal">' + KM.Logo.wordmark({ groom: e(W.couple.groom.name), bride: e(W.couple.bride.name) }) + '</p>' +
+        '<p class="footer__names reveal">' + KM.Logo.wordmark({ groom: e(W.couple.bride.name), bride: e(W.couple.groom.name) }) + '</p>' +
         '<p class="footer__closing reveal">' + e(W.blessing.closing) + '</p>' +
         (W.site.hashtag ? '<p class="footer__tag label">' + e(W.site.hashtag) + '</p>' : '') +
         (F.contacts && F.contacts.length

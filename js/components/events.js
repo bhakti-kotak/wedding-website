@@ -69,6 +69,18 @@
     );
   }
 
+  function countdown() {
+    var w = (window.WEDDING.events.filter(function (x) { return x.id === 'wedding'; })[0] || {}).date;
+    if (!w) return '';
+    return (
+      '<div class="countdown reveal" data-countdown="' + e(w) + 'T17:00:00" role="timer" aria-label="Time until the wedding">' +
+      ['days', 'hours', 'minutes', 'seconds'].map(function (u) {
+        return '<div class="countdown__cell"><b data-u="' + u + '">00</b><small>' + u + '</small></div>';
+      }).join('') +
+      '</div>'
+    );
+  }
+
   /* ------------------------------------------------------------ memories */
   function memory(ev, i) {
     var meethi = ev.theme === 'meethi';
@@ -257,7 +269,8 @@
         '<div class="wrap celebrations__intro">' +
         '<p class="eyebrow reveal">The celebrations</p>' +
         '<h2 class="h2 reveal" id="celebrations-title">Every ritual, <em>a reason to gather.</em></h2>' +
-        '<p class="lead reveal">From the first sweet bite of mithai to the final phera — every celebration of Karan &amp; Meera’s wedding, in one place.</p>' +
+        '<p class="lead reveal">From the first sweet bite of mithai to the final phera — every celebration of Meera &amp; Karan’s wedding, in one place.</p>' +
+        countdown() +
         journey(all) +
         '</div>' +
 
@@ -271,10 +284,28 @@
         '<div class="ahead">' +
         '<div class="wrap"><header class="chapter-head reveal"><p class="label">Chapter two</p><h3 class="chapter-head__title">The days <em>ahead</em></h3>' +
         '</header></div>' +
-        '<div class="fstack">' + ahead.map(function (ev, i) { return card(ev, i + 1, ahead.length, i); }).join('') + '</div>' +
+        '<p class="swipe-hint">Swipe through the days ahead →</p><div class="fstack">' + ahead.map(function (ev, i) { return card(ev, i + 1, ahead.length, i); }).join('') + '</div>' +
+        '<div class="fstack-dots" aria-hidden="true">' + ahead.map(function (_, i) { return '<i' + (i ? '' : ' class="is-on"') + '></i>'; }).join('') + '</div>' +
         '</div>';
 
       this.bind(mount);
+      var fs = KM.$('.fstack', mount), dots = KM.$$('.fstack-dots i', mount);
+      if (fs && dots.length) fs.addEventListener('scroll', function () {
+        var cards = KM.$$('.fcard', fs), mid = fs.scrollLeft + fs.clientWidth / 2, best = 0, bd = 1e9;
+        cards.forEach(function (c, i) { var d = Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid); if (d < bd) { bd = d; best = i; } });
+        dots.forEach(function (d, i) { d.classList.toggle('is-on', i === best); });
+      }, { passive: true });
+      var cd = KM.$('[data-countdown]', mount);
+      if (cd) {
+        var target = new Date(cd.getAttribute('data-countdown')).getTime();
+        var cells = {}; KM.$$('[data-u]', cd).forEach(function (n) { cells[n.getAttribute('data-u')] = n; });
+        var tick = function () {
+          var t = Math.max(0, target - Date.now());
+          var v = { days: Math.floor(t / 864e5), hours: Math.floor(t / 36e5) % 24, minutes: Math.floor(t / 6e4) % 60, seconds: Math.floor(t / 1e3) % 60 };
+          Object.keys(v).forEach(function (k) { cells[k].textContent = (v[k] < 10 ? '0' : '') + v[k]; });
+        };
+        tick(); setInterval(tick, 1000);
+      }
     },
 
     bind: function (mount) {

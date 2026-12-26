@@ -11,7 +11,7 @@
   KM.Nav = {
     render: function (mount) {
       var W = window.WEDDING;
-      var g = KM.esc(W.couple.groom.name), b = KM.esc(W.couple.bride.name);
+      var g = KM.esc(W.couple.bride.name), b = KM.esc(W.couple.groom.name); // bride's side: Meera first
       mount.innerHTML =
         '<div class="nav__bar wrap">' +
         '<a class="nav__brand" href="#top" aria-label="' + g + ' and ' + b + ' — back to top">' +
@@ -36,6 +36,35 @@
         '</ol></nav>' +
         '<p class="menu__blessing"><span class="deva" lang="hi">' + KM.esc(W.blessing.greetingDevanagari) + '</span></p>' +
         '</div>';
+
+      var tabs = document.createElement('nav');
+      tabs.className = 'tabbar'; tabs.setAttribute('aria-label', 'Sections');
+      var TI = { '#story': 'story', '#celebrations': 'calendar', '#gallery': 'image', '#invitation': 'mail', '#venues': 'pin' };
+      var TL = { '#story': 'Story', '#celebrations': 'Events', '#gallery': 'Gallery', '#invitation': 'Invite', '#venues': 'Venues' };
+      tabs.innerHTML = '<span class="tabbar__dot" aria-hidden="true"></span>' + LINKS.map(function (l) {
+        return '<a href="' + l.href + '" data-tab="' + l.href + '">' + KM.Art.icon(TI[l.href]) + '<span>' + TL[l.href] + '</span></a>';
+      }).join('');
+      document.body.appendChild(tabs);
+      var tl = KM.$$('a', tabs), dot = KM.$('.tabbar__dot', tabs), lastY = window.scrollY;
+      function mark(href) {
+        tl.forEach(function (a, i) {
+          var on = a.getAttribute('data-tab') === href;
+          a.classList.toggle('is-on', on);
+          if (on) dot.style.setProperty('--i', i);
+        });
+        dot.classList.toggle('is-off', !href);
+      }
+      var secs = LINKS.map(function (l) { return document.querySelector(l.href); }).filter(Boolean);
+      window.addEventListener('scroll', function () {
+        var y = window.scrollY, cur = '';
+        secs.forEach(function (sec) { var r = sec.getBoundingClientRect(); if (r.top < innerHeight * 0.5 && r.bottom > innerHeight * 0.35) cur = '#' + sec.id; });
+        mark(cur);
+        tabs.classList.toggle('is-hidden', y > lastY + 6 && y > 400);
+        if (y < lastY - 6 || y < 400) tabs.classList.remove('is-hidden');
+        lastY = y;
+      }, { passive: true });
+      tabs.addEventListener('click', function () { if (navigator.vibrate) navigator.vibrate(8); });
+      mark('');
 
       this.bind(mount, menu);
     },

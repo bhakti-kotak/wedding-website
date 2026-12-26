@@ -36,26 +36,20 @@
         '<div class="invite__crown">' + niche + '</div>' +
         '<div class="invite__body">' +
         '<p class="invite__greet deva" lang="hi">॥ ' + e(B.greetingDevanagari) + ' ॥</p>' +
-        '<p class="invite__opening">' + e(I.opening) + '</p>' +
         '<p class="invite__request">' + e(I.request) + '</p>' +
-        '<h3 class="invite__names" id="invite-names"><span>' + e(W.couple.groom.name) + '</span><span class="amp" aria-hidden="true">&amp;</span><span class="visually-hidden">and</span><span>' + e(W.couple.bride.name) + '</span></h3>' +
-        KM.Art.divider() +
+        '<h3 class="invite__names" id="invite-names"><span>' + e(W.couple.bride.name) + '</span><span class="amp" aria-hidden="true">&amp;</span><span class="visually-hidden">and</span><span>' + e(W.couple.groom.name) + '</span></h3>' +
+        '<span class="invite__rule" aria-hidden="true"></span>' +
         (when ? '<p class="invite__when">' + when + '</p>' : '') +
         (where ? '<p class="invite__where">' + where + '</p>' : '') +
-        (!ev.confirmed ? '<p class="invite__tbc"><span class="tag tag--tbc">Date &amp; venue to be confirmed</span></p>' : '') +
-        '<p class="invite__message">' + e(I.message) + '</p>' +
         '<div class="invite__families">' +
         I.families.map(function (f) { return '<div><p class="label">' + e(f.label) + '</p><p class="invite__family-names">' + e(f.names) + '</p></div>'; }).join('') +
         '</div>' +
-        '<div class="invite__pond" aria-hidden="true">' + KM.Art.lotusPond() + '</div>' +
         '</div>' +
         '</article>' +
         '</div>' +
 
-        '<div class="invite__share" role="group" aria-label="Share the invitation">' +
-        '<button type="button" class="btn btn--light" data-share="native" hidden>' + KM.Art.icon('share') + 'Share invitation</button>' +
+        '<div class="invite__share">' +
         '<a class="btn btn--outline-light" data-share="whatsapp" target="_blank" rel="noopener" href="#">' + KM.Art.icon('whatsapp') + 'Message us on WhatsApp</a>' +
-        '<button type="button" class="btn btn--outline-light" data-share="copy">' + KM.Art.icon('link') + 'Copy link</button>' +
         '</div>' +
         '</div>';
 
@@ -85,27 +79,10 @@
         }, delay);
       });
 
-      var url = KM.shareUrl('#invitation');
-      var text = 'With Shreenathji’s blessings, you are invited to the wedding of ' + W.couple.groom.name + ' & ' + W.couple.bride.name + '.';
-      var native = KM.$('[data-share="native"]', mount);
       var wa = KM.$('[data-share="whatsapp"]', mount);
-      var copy = KM.$('[data-share="copy"]', mount);
-
-      if (navigator.share && url) {
-        native.hidden = false;
-        native.addEventListener('click', function () {
-          navigator.share({ title: W.site.title, text: text, url: url }).catch(function () {});
-        });
-      }
       var C = W.contact || {};
+      var text = 'Jai Shree Krishna! I have a question about the wedding of ' + W.couple.bride.name + ' & ' + W.couple.groom.name + '.';
       wa.href = 'https://wa.me/' + (C.whatsapp || '') + '?text=' + encodeURIComponent(C.whatsappGreeting || text);
-      if (!url) {
-        copy.hidden = true; // nothing meaningful to copy when opened from a local file
-      } else {
-        copy.addEventListener('click', function () {
-          KM.copy(url).then(function () { KM.toast('Invitation link copied'); }, function () { KM.toast('Could not copy — please copy the address bar link'); });
-        });
-      }
     },
   };
 })(window.KM);

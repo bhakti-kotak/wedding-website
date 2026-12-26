@@ -15,7 +15,7 @@
   document.title = W.site.title;
 
   // 2. Hero artwork
-  KM.$('[data-slot="hero-mono"]').innerHTML = KM.Logo.monogram({ className: 'is-animated', title: W.couple.groom.name + ' & ' + W.couple.bride.name + ' monogram' });
+  KM.$('[data-slot="hero-mono"]').innerHTML = KM.Logo.monogram({ className: 'is-animated', title: W.couple.bride.name + ' & ' + W.couple.groom.name + ' monogram' });
   KM.$('[data-slot="hero-pond"]').innerHTML = KM.Art.lotusPond();
   KM.$('[data-slot="hero-cow"]').innerHTML = KM.Art.cow();
   var img = W.blessing.shreenathjiImage;
@@ -25,7 +25,7 @@
 
   // 3. Sections
   var sections = [
-    ['nav', KM.Nav], ['marquee', KM.Marquee], ['story', KM.Story], ['childhood', KM.Childhood], ['celebrations', KM.Events],
+    ['nav', KM.Nav], ['marquee', KM.Marquee], ['story', KM.Story], ['dhyey', KM.Dhyey], ['celebrations', KM.Events],
     ['gallery', KM.Gallery], ['invitation', KM.Invitation], ['venues', KM.Venues], ['footer', KM.Footer],
   ];
   sections.forEach(function (s) {

@@ -11,7 +11,7 @@
           '<span class="about__orb" aria-hidden="true"></span>' +
           '<figure class="about__frame reveal-mask" data-parallax="' + (mod === 'g' ? '-0.03' : '0.03') + '">' +
           KM.media(p.photo, { tone: tone, className: 'about__photo', label: p.name + '’s family photo' }) +
-          (p.photoCaption ? '<figcaption class="about__cap script">' + e(p.photoCaption) + '</figcaption>' : '') + '</figure>' +
+          '</figure>' +
           '<div class="about__text">' +
           '<p class="about__world label reveal">' + n + ' &nbsp;/&nbsp; ' + world + '</p>' +
           '<h3 class="about__name script reveal" id="about-' + mod + '">' + e(p.name) + '</h3>' +
@@ -48,8 +48,8 @@
         '</header>' +
 
         '<div class="abouts">' +
-        about(c.groom, 'g', 'His world', 'sage', '01') +
-        about(c.bride, 'b', 'Her world', 'blush', '02') +
+        about(c.bride, 'b', 'Her world', 'blush', '01') +
+        about(c.groom, 'g', 'His world', 'sage', '02') +
         '</div>' +
 
         '<div class="chapters" data-hscroll data-progress><div class="chapters__sticky">' +

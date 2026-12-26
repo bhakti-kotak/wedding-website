@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Karan & Meera — Wedding identity
+   Meera & Karan — Wedding identity
    --------------------------------------------------------------------------
    The primary monogram is drawn from scratch (no font): a tall,
    high-contrast Didone K with a shorter M tucked in on the same baseline.
@@ -38,7 +38,7 @@
 
   function monogram(opts) {
     opts = opts || {};
-    var title = opts.title || 'Karan & Meera monogram';
+    var title = opts.title || 'Meera & Karan monogram';
     var cls = 'km-monogram' + (opts.className ? ' ' + opts.className : '');
     return (
       '<svg class="' + cls + '" viewBox="' + VIEWBOX + '" xmlns="http://www.w3.org/2000/svg" fill="currentColor"' +

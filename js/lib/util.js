@@ -84,12 +84,12 @@
     var t = (ev.time || '09:00').replace(':', '') + '00';
     var endH = String(Math.min(23, parseInt((ev.time || '09:00').split(':')[0], 10) + 4)).padStart(2, '0');
     var lines = [
-      'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Karan & Meera//Wedding//EN', 'BEGIN:VEVENT',
+      'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Meera & Karan//Wedding//EN', 'BEGIN:VEVENT',
       'UID:' + ev.id + '-' + d + '@karan-meera',
       'DTSTAMP:' + new Date().toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z',
       'DTSTART:' + d + 'T' + t,
       'DTEND:' + d + 'T' + endH + (ev.time || '09:00').split(':')[1] + '00',
-      'SUMMARY:' + ev.name + ' — Karan & Meera',
+      'SUMMARY:' + ev.name + ' — Meera & Karan',
       'LOCATION:' + [v.name, v.address, v.city].filter(Boolean).join(', ').replace(/,/g, '\\,'),
       'DESCRIPTION:' + (ev.description || '').replace(/\n/g, '\\n').replace(/,/g, '\\,'),
       'END:VEVENT', 'END:VCALENDAR',
